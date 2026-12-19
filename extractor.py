@@ -20,9 +20,14 @@ from pathlib import Path
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
 IG_URL_RE = re.compile(r"instagram\.com/([A-Za-z0-9._]+)", re.IGNORECASE)
 IG_HANDLE_RE = re.compile(r"(?<![A-Za-z0-9._@])@([A-Za-z0-9._]{2,30})")
-WA_ME_RE = re.compile(r"wa\.me/(\+?62\d{7,12}|08\d{7,12})", re.IGNORECASE)
-WA_PHONE_RE = re.compile(r"phone=(\+?62\d{7,12}|08\d{7,12})", re.IGNORECASE)
-WA_NUMBER_RE = re.compile(r"(\+62[ \-]?8[0-9 \-]{7,14}|08[0-9 \-]{7,14})")
+# Nomor seluler Indonesia: 08 diikuti 8-11 digit, atau +62 8 diikuti
+# 7-10 digit. Batas (?<!\d) dan (?!\d) mencegah nomor order panjang
+# atau angka sesudah nomor (mis. tahun) ikut tertelan jadi WhatsApp.
+WA_ME_RE = re.compile(r"wa\.me/((?:\+?62|0)8\d{8,11})(?!\d)", re.IGNORECASE)
+WA_PHONE_RE = re.compile(r"phone=((?:\+?62|0)8\d{8,11})(?!\d)", re.IGNORECASE)
+WA_NUMBER_RE = re.compile(
+    r"(?<!\d)((?:\(\+62\)|\+62)[ \-]?8(?:[ \-]?\d){7,10}"
+    r"|08(?:[ \-]?\d){8,11})(?!\d)")
 
 
 def strip_tags(line):

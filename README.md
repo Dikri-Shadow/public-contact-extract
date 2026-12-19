@@ -16,7 +16,7 @@ python3 -m unittest -v
 
 ## Batas dan pemakaian bertanggung jawab
 
-Alat ini hanya membaca file teks atau HTML lokal. Tidak mengambil halaman dari internet dan tidak menjalankan JavaScript. Normalisasi WhatsApp memakai aturan Indonesia +62 dan 08.
+Alat ini hanya membaca file teks atau HTML lokal. Tidak mengambil halaman dari internet dan tidak menjalankan JavaScript. Normalisasi WhatsApp memakai aturan Indonesia +62 dan 08, termasuk format `(+62) 812-...`. Hanya nomor seluler berawalan 08 atau +62 8 dengan panjang wajar yang diterima, jadi nomor order panjang, telepon rumah, dan angka sesudah nomor (mis. tahun) tidak ikut terbaca sebagai WhatsApp.
 
 Gunakan hanya untuk kontak yang memang dipublikasikan pemilik usaha untuk dihubungi, hormati penolakan, dan jangan dipakai untuk spam atau pengumpulan data pribadi massal.
 
