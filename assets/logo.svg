@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Kartu kontak dan kaca pembesar">
+  <rect width="240" height="240" rx="48" fill="#14532D"/>
+  <rect x="30" y="52" width="156" height="116" rx="18" fill="#FFF8E7"/>
+  <circle cx="76" cy="94" r="22" fill="#2A9D8F"/>
+  <path d="M48 140a30 24 0 0 1 56 0z" fill="#2A9D8F"/>
+  <g stroke="#14532D" stroke-width="10" stroke-linecap="round">
+    <path d="M114 84h48M114 110h36M114 136h44"/>
+  </g>
+  <circle cx="162" cy="150" r="40" fill="#FFF8E7" fill-opacity="0.25" stroke="#F59E0B" stroke-width="14"/>
+  <path d="M192 180l26 26" stroke="#F59E0B" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="162" cy="150" r="10" fill="#FFF8E7"/>
+</svg>

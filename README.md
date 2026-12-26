@@ -1,10 +1,21 @@
-# Ekstrak Kontak Publik
+<p align="center"><img src="assets/logo.svg" alt="Public Contact Extract logo" width="96"></p>
 
-Kontak publik yang tertulis di teks halaman usaha dikumpulkan jadi daftar terstruktur: WhatsApp, Instagram, dan email. Tiap kontak membawa penanda sumber berupa nomor baris tempat kontak ditemukan, supaya bisa dicek ulang. Kontak yang tidak tertulis dinyatakan tidak ketemu, tidak dibuat-buat.
+# Public Contact Extract
 
-Hanya pustaka standar Python 3, tanpa dependensi.
+Extract publicly listed WhatsApp, Instagram, and email contacts from page text, each with its source line.
 
-## Pakai
+![License: MIT](https://img.shields.io/badge/license-MIT-2A9D8F?style=flat-square) ![Python 3](https://img.shields.io/badge/Python-3-16324F?style=flat-square) ![No dependencies](https://img.shields.io/badge/dependencies-none-2A9D8F?style=flat-square)
+
+## Features
+
+- Extracts WhatsApp numbers, Instagram handles, and email addresses from local text or HTML files.
+- Every contact carries the source line number where it was found, so results can be re-checked.
+- Indonesian WhatsApp normalization for +62 and 08 formats, including `(+62) 812-...`.
+- Only plausible mobile numbers are accepted, so order numbers, landlines, and trailing digits such as a year are not misread as WhatsApp numbers.
+- Contacts that are not written down are reported as not found, never invented.
+- Python 3 standard library only, with unit tests.
+
+## Usage
 
 ```bash
 python3 extractor.py contoh.html
@@ -12,12 +23,18 @@ python3 extractor.py contoh.html --json
 python3 -m unittest -v
 ```
 
-`contoh.html` berisi data fiktif berlabel contoh.
+`contoh.html` contains fictional sample data, labeled as an example.
 
-## Batas dan pemakaian bertanggung jawab
+## How it works
 
-Alat ini hanya membaca file teks atau HTML lokal. Tidak mengambil halaman dari internet dan tidak menjalankan JavaScript. Normalisasi WhatsApp memakai aturan Indonesia +62 dan 08, termasuk format `(+62) 812-...`. Hanya nomor seluler berawalan 08 atau +62 8 dengan panjang wajar yang diterima, jadi nomor order panjang, telepon rumah, dan angka sesudah nomor (mis. tahun) tidak ikut terbaca sebagai WhatsApp.
+The tool scans the file line by line with pattern matching, normalizes Indonesian phone numbers, deduplicates results, and attaches the line number of each match as provenance.
 
-Gunakan hanya untuk kontak yang memang dipublikasikan pemilik usaha untuk dihubungi, hormati penolakan, dan jangan dipakai untuk spam atau pengumpulan data pribadi massal.
+## Limitations
 
-Dikembangkan bersama tim agen pemilik. Lisensi MIT.
+It only reads local text or HTML files. It does not fetch pages from the internet and does not run JavaScript, so contacts rendered only by scripts will be missed.
+
+Use it only for contacts a business has published to be reached at. Respect refusals, and do not use it for spam or mass collection of personal data.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
